@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundamentals — GRC Revision Guide</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Foundations</span>
+      <h1>Security &amp; GRC Fundamentals</h1>
+      <p class="lead">The vocabulary and mental models everything else builds on: the CIA Triad, and what "Governance, Risk and Compliance" actually means day to day.</p>
+    </section>
+
+    <h2>The CIA Triad</h2>
+    <p>The CIA Triad is the foundational model for thinking about information security objectives. Every control, policy or incident can usually be mapped back to protecting one (or more) of these three properties.</p>
+
+    <div class="two-col">
+      <div class="note-box">
+        <h3>🔐 Confidentiality</h3>
+        <p>Information is accessible only to those authorised to access it. Breached by unauthorised <strong>disclosure</strong>.</p>
+        <p><em>Controls:</em> encryption, access control / least privilege, NDAs, data classification, need-to-know.</p>
+      </div>
+      <div class="note-box">
+        <h3>✅ Integrity</h3>
+        <p>Information is accurate, complete, and protected from unauthorised <strong>alteration</strong>.</p>
+        <p><em>Controls:</em> hashing/checksums, digital signatures, version control, change management, input validation.</p>
+      </div>
+      <div class="note-box">
+        <h3>⚡ Availability</h3>
+        <p>Information and systems are accessible to authorised users when needed. Breached by <strong>destruction</strong> or denial of access.</p>
+        <p><em>Controls:</em> redundancy/failover, backups, DDoS protection, business continuity &amp; disaster recovery.</p>
+      </div>
+    </div>
+
+    <div class="figure">
+      <svg viewBox="0 0 400 360" width="100%" style="max-width:420px;margin:0 auto" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="200,60 60,310 340,310" fill="none" stroke="#5eead4" stroke-width="2"/>
+        <circle cx="200" cy="60" r="58" fill="#1c2530" stroke="#5eead4" stroke-width="2"/>
+        <circle cx="60" cy="310" r="58" fill="#1c2530" stroke="#fbbf24" stroke-width="2"/>
+        <circle cx="340" cy="310" r="58" fill="#1c2530" stroke="#c4b5fd" stroke-width="2"/>
+        <text x="200" y="64" text-anchor="middle" fill="#e7edf3" font-size="13" font-weight="700">Confidentiality</text>
+        <text x="60" y="314" text-anchor="middle" fill="#e7edf3" font-size="13" font-weight="700">Integrity</text>
+        <text x="340" y="314" text-anchor="middle" fill="#e7edf3" font-size="13" font-weight="700">Availability</text>
+        <text x="200" y="200" text-anchor="middle" fill="#9fb0c0" font-size="13">CIA Triad</text>
+      </svg>
+      <figcaption>The three pillars — most security incidents fail one or more of these.</figcaption>
+    </div>
+
+    <div class="note-box warn">
+      <p><strong>Flip it around — the DAD triad:</strong> Disclosure (loss of confidentiality), Alteration (loss of integrity), Destruction (loss of availability). When analysing a risk or incident, ask "which DAD outcome is this?" — it tells you which CIA property to focus your control on.</p>
+    </div>
+
+    <h3>Beyond CIA — the Parkerian Hexad</h3>
+    <p>Donn Parker proposed three additional properties for a more complete picture:</p>
+    <ul>
+      <li><strong>Possession/Control</strong> — having physical control of the medium the data is on, regardless of confidentiality (e.g. a stolen encrypted laptop).</li>
+      <li><strong>Authenticity</strong> — proper attribution of origin or authorship.</li>
+      <li><strong>Utility</strong> — usefulness of the data for its intended purpose (e.g. encrypted data with a lost key has no utility, even though confidentiality is intact).</li>
+    </ul>
+    <p><strong>Non-repudiation</strong> — the assurance that someone cannot deny having taken an action — is closely related to integrity and authenticity, and matters a lot in audit trails and digital signatures.</p>
+
+    <div class="flashcard-deck" data-deck="cia-triad"></div>
+
+    <h2>What is GRC?</h2>
+    <p>GRC stands for <strong>Governance, Risk and Compliance</strong> — three closely linked disciplines that together ensure an organisation operates ethically, manages risk appropriately, and meets its legal/regulatory obligations.</p>
+
+    <table>
+      <thead><tr><th>Pillar</th><th>What it means</th><th>Typical activities</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Governance</strong></td>
+          <td>The structures, policies and processes that direct and control the organisation.</td>
+          <td>Policy ownership, board reporting, defining roles &amp; accountability (e.g. via a RACI), setting risk appetite.</td>
+        </tr>
+        <tr>
+          <td><strong>Risk</strong></td>
+          <td>Identifying, assessing, treating and monitoring things that could prevent objectives being met.</td>
+          <td>Risk registers, risk assessments, risk treatment plans, KRIs (key risk indicators).</td>
+        </tr>
+        <tr>
+          <td><strong>Compliance</strong></td>
+          <td>Meeting laws, regulations, standards and internal policies.</td>
+          <td>Mapping obligations (e.g. UK GDPR, ISO 27001, DORA), audits, evidence collection, gap assessments.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Common risk vocabulary</h3>
+    <ul>
+      <li><strong>Threat</strong> — something that could cause harm (e.g. a phishing campaign).</li>
+      <li><strong>Vulnerability</strong> — a weakness that a threat could exploit (e.g. unpatched software).</li>
+      <li><strong>Likelihood &amp; Impact</strong> — the two dimensions usually multiplied (or scored on a matrix) to give an inherent/residual risk rating.</li>
+      <li><strong>Inherent vs Residual risk</strong> — risk before controls vs risk remaining after controls are applied.</li>
+      <li><strong>Risk appetite</strong> — the amount and type of risk an organisation is willing to accept in pursuit of its objectives.</li>
+      <li><strong>Three Lines (of Defence) Model</strong> — 1st line (operational management owns risk day-to-day), 2nd line (risk/compliance functions set policy and oversee), 3rd line (internal audit provides independent assurance).</li>
+    </ul>
+
+    <div class="note-box">
+      <p><strong>Interview tip:</strong> If asked "what's the difference between risk and compliance?" — compliance is about meeting a defined external/internal requirement (binary: met or not), while risk is about managing uncertainty toward objectives (a spectrum, requiring judgement). Good GRC analysts use compliance gaps as <em>inputs</em> to the risk register, not as the whole picture.</p>
+    </div>
+
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="data.js"></script>
+</body>
+</html>
