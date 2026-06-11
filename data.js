@@ -105,4 +105,19 @@ window.FLASHCARD_DECKS = {
     { q: "What is a 'right to audit' clause and why is it useful?", a: "A contractual clause allowing the customer (or an appointed third party) to audit the vendor's controls/compliance — gives assurance beyond self-attestation, especially for critical/high-risk vendors." },
   ],
 
+  "interview-bank": [
+    { q: "Name the five Cyber Essentials controls (FUSAM).", a: "Firewalls, User access control, Secure configuration, Anti-malware, Managed updates (patching)." },
+    { q: "Under Cyber Essentials, how quickly should critical/high-risk patches be applied?", a: "Within 14 days of release." },
+    { q: "Interview: 'What do you do when a system hasn't been patched?'", a: "Patching is the M in FUSAM (14-day rule). In governance: track patch compliance, flag overdue systems, escalate to the system owner — and if it can't be remediated, put it on the risk register with an owner, a documented decision and compensating controls." },
+    { q: "Interview: 'How is AI used in GRC?' — side one: AI as a tool.", a: "Continuous control monitoring, anomaly detection, automating compliance checks and evidence collection, and analysing large volumes of risk data — shifting GRC from periodic audits towards continuous assurance." },
+    { q: "Interview: 'How is AI used in GRC?' — side two: governing AI itself.", a: "AI needs the same discipline as any other risk: an AI inventory, risk assessment, defined ownership and human oversight. Emerging standards: EU AI Act (risk-tiered), NIST AI RMF, ISO/IEC 42001." },
+    { q: "What is ISO/IEC 42001?", a: "The AI management system standard — essentially the 'ISO 27001 of AI'. It defines requirements for governing AI responsibly within an organisation." },
+    { q: "Interview: 'What is the Statement of Applicability?' — the 30-second answer.", a: "The bridge between risk assessment and controls: all 93 Annex A controls (ISO 27001:2022), each marked applicable or not, implemented or not, with justification for inclusion/exclusion. First document an auditor goes to. Each applicable control has an assigned owner — that's the accountability piece." },
+    { q: "Which document does an ISO 27001 auditor usually go to first?", a: "The Statement of Applicability — it's the map of the whole ISMS; auditors select controls from it and ask for evidence." },
+    { q: "Interview: 'What's the difference between risk and compliance?'", a: "Compliance is meeting a defined requirement — binary, met or not. Risk is managing uncertainty toward objectives — a spectrum requiring judgement. Compliance gaps are inputs to the risk register, not the whole picture." },
+    { q: "What does STAR stand for (behavioural answers)?", a: "Situation, Task, Action, Result — and stop after the result. Keep each answer under 2.5 minutes." },
+    { q: "What does DACE stand for (knowledge answers)?", a: "Define, Apply, Connect to the role, Example — a structure for framework/definition questions so you don't ramble." },
+    { q: "The shape for any 'what do you do when X isn't compliant?' question.", a: "Control → timeframe → track → escalate → risk register. Name the control and its requirement, explain how you'd monitor compliance, escalate to the owner, and record unresolved risk with compensating controls." },
+  ],
+
 };

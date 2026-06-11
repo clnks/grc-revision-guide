@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { href: "nist-csf.html", label: "NIST CSF" },
   { href: "data-protection.html", label: "Data Protection" },
   { href: "vendor-management.html", label: "Vendor Risk" },
+  { href: "interview.html", label: "Interview Bank" },
   { href: "glossary.html", label: "Glossary" },
   { href: "roadmap.html", label: "6-Month Plan" },
 ];
@@ -195,6 +196,26 @@ document.addEventListener("DOMContentLoaded", () => {
   initFlashcardDecks();
   initChecklists();
 });
+
+/* ============================================================
+   Accordions (interview bank)
+   usage: <div class="acc">
+            <button class="acc-head">
+              <span><span class="acc-tag">…</span><span class="acc-q">…</span></span>
+              <span class="acc-arr">+</span>
+            </button>
+            <div class="acc-body"><div class="acc-inner"><div class="acc-pad">…</div></div></div>
+          </div>
+   ============================================================ */
+function initAccordions() {
+  document.querySelectorAll(".acc .acc-head").forEach((head) => {
+    head.addEventListener("click", () => {
+      head.closest(".acc").classList.toggle("open");
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", initAccordions);
 
 /* ============================================================
    Glossary search filter
