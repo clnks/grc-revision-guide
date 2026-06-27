@@ -3,11 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0c1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GRC Guide">
+  <link rel="apple-touch-icon" href="icon.svg">
   <title>Interview Bank — GRC Revision Guide</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -22,7 +28,7 @@
     </section>
 
     <h2>Fresh from a real interview</h2>
-    <p>Three questions that came up live in a security governance interview (June 2026). None of them are hard — they just punish you if you haven't rehearsed the shape of the answer.</p>
+    <p>Five questions from live GRC interviews — three from a security governance interview (June 2026), two covering the 2022 ISO 27001 update and data governance in AI. None of them are hard; they just punish you if you haven't rehearsed the shape of the answer.</p>
 
     <div class="acc open">
       <button class="acc-head">
@@ -294,5 +300,6 @@
 
   <script src="shared.js"></script>
   <script src="data.js"></script>
+  <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>

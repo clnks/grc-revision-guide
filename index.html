@@ -3,6 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0c1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GRC Guide">
+  <link rel="apple-touch-icon" href="icon.svg">
   <title>GRC Revision Guide</title>
   <meta name="description" content="Personal revision guide for breaking into GRC and data protection roles — ISO 27001, NIST CSF, CIA Triad, data protection and vendor risk management." />
 
@@ -92,5 +98,6 @@
 
   <script src="shared.js"></script>
   <script src="data.js"></script>
+  <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 </body>
 </html>
