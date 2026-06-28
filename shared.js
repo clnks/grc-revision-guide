@@ -181,7 +181,7 @@ function initChecklists() {
       const done = items.filter((li) => saved.has(li.dataset.id)).length;
       const pct = total ? Math.round((done / total) * 100) : 0;
       document.querySelectorAll(`[data-progress-for="${groupId}"]`).forEach((bar) => {
-        bar.style.width = pct + "%";
+        bar.style.transform = 'scaleX(' + pct / 100 + ')';
       });
       document.querySelectorAll(`[data-pct-for="${groupId}"]`).forEach((el) => {
         el.textContent = `${pct}% (${done}/${total})`;

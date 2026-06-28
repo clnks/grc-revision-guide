@@ -1,10 +1,9 @@
 /* ============================================================
    GRC Revision Guide — shared styles
    Polished dark theme: near-black + teal / amber / lavender,
-   serif display type (Fraunces), DM Mono micro-labels.
+   Red Hat Display (headings), Red Hat Text (body),
+   Red Hat Mono (micro-labels, code).
    ============================================================ */
-
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=DM+Mono:wght@400;500&display=swap');
 
 :root {
   --bg: #0c1117;
@@ -23,9 +22,9 @@
   --radius: 18px;
   --radius-sm: 12px;
   --max-w: 980px;
-  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Fraunces", Georgia, serif;
-  --font-mono: "DM Mono", ui-monospace, monospace;
+  --font-body: "Red Hat Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Red Hat Display", system-ui, sans-serif;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
   --shadow-sm: 0 1px 2px rgba(0,0,0,.3);
   --shadow: 0 1px 2px rgba(0,0,0,.35), 0 18px 44px -18px rgba(0,0,0,.55);
   --glow: 0 0 0 1px rgba(94,234,212,.18), 0 10px 38px -12px rgba(94,234,212,.18);
@@ -246,8 +245,11 @@ nav.main-nav a.active {
 .progress-fill {
   background: linear-gradient(90deg, var(--accent), var(--accent-3));
   height: 100%;
+  width: 100%;
   border-radius: 999px;
-  transition: width .4s cubic-bezier(.2,.7,.3,1);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .4s cubic-bezier(.2,.7,.3,1);
   box-shadow: 0 0 10px rgba(94,234,212,.4);
 }
 .progress-row {
