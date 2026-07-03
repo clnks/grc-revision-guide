@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0c1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GRC Guide">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>Risk Management — GRC Revision Guide</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">The R in GRC</span>
+      <h1>Risk Management</h1>
+      <p class="lead">Risk is the language the whole discipline speaks: registers, matrices, appetite, treatment. This is the page to know cold, because every framework (ISO 27001, NIST CSF, TPRM) is really a risk process wearing a different badge.</p>
+    </section>
+
+    <h2>The risk lifecycle</h2>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-num">1</div><div class="flow-text"><strong>Identify</strong> — what could stop us meeting objectives? Sources: risk workshops, incident data, audit findings, threat intelligence, compliance gaps, vendor assessments.</div></div>
+      <div class="flow-step"><div class="flow-num">2</div><div class="flow-text"><strong>Analyse</strong> — score likelihood and impact (usually on a 1–5 scale each) to get an inherent risk rating.</div></div>
+      <div class="flow-step"><div class="flow-num">3</div><div class="flow-text"><strong>Evaluate</strong> — compare the rating against risk appetite and acceptance criteria: which risks need action, in what order?</div></div>
+      <div class="flow-step"><div class="flow-num">4</div><div class="flow-text"><strong>Treat</strong> — pick one of the 4 Ts (below), assign an owner, agree actions and dates.</div></div>
+      <div class="flow-step"><div class="flow-num">5</div><div class="flow-text"><strong>Monitor &amp; review</strong> — track treatment actions, watch KRIs, re-score at review dates, report to governance forums.</div></div>
+    </div>
+
+    <h2>The 4 Ts of risk treatment</h2>
+    <table>
+      <thead><tr><th>Option</th><th>Also called</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Treat</strong></td><td>Mitigate / Modify</td><td>Apply controls to reduce likelihood or impact.</td><td>Enable MFA to cut account-takeover risk.</td></tr>
+        <tr><td><strong>Tolerate</strong></td><td>Accept / Retain</td><td>Accept the risk, documented, with an owner and review date.</td><td>Low-impact legacy report tool kept until decommissioning.</td></tr>
+        <tr><td><strong>Transfer</strong></td><td>Share</td><td>Move some of the consequence to a third party.</td><td>Cyber insurance; outsourcing payment card handling to a PCI-compliant provider.</td></tr>
+        <tr><td><strong>Terminate</strong></td><td>Avoid</td><td>Stop the activity that creates the risk.</td><td>Withdraw an unsupported product; stop collecting a data field you don't need.</td></tr>
+      </tbody>
+    </table>
+    <div class="note-box warn">
+      <p><strong>Mnemonic:</strong> the 4 Ts (Treat, Tolerate, Transfer, Terminate) and MATA (Mitigate, Accept, Transfer, Avoid) are the same four options in different clothes. ISO 31000 uses "modify, retain, share, avoid". Say any set confidently and map between them if asked.</p>
+    </div>
+
+    <h2>Likelihood × impact — the risk matrix</h2>
+    <p>Most organisations score both dimensions 1–5 and multiply, giving a 5×5 matrix from 1 to 25. Bands are then set for what counts as low, medium, high and critical, and the bands drive escalation: who must be told, and how fast treatment must happen.</p>
+    <div class="figure">
+      <svg viewBox="0 0 460 400" width="100%" style="max-width:480px;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5 by 5 risk matrix, likelihood by impact">
+        <!-- cells: rows = likelihood 5(top)..1(bottom), cols = impact 1..5 -->
+        <g font-size="13" font-weight="600" text-anchor="middle">
+          <!-- row y positions: 40,104,168,232,296 ; col x: 120,184,248,312,376 -->
+          <!-- colour by score band: 1-4 green, 5-9 teal-dim, 10-14 amber, 15-19 orange, 20-25 red -->
+          <!-- L=5 -->
+          <rect x="88" y="8" width="64" height="64" fill="#284b41"/><text x="120" y="46" fill="#a7f3d0">5</text>
+          <rect x="152" y="8" width="64" height="64" fill="#4d4426"/><text x="184" y="46" fill="#fde68a">10</text>
+          <rect x="216" y="8" width="64" height="64" fill="#553b22"/><text x="248" y="46" fill="#fdba74">15</text>
+          <rect x="280" y="8" width="64" height="64" fill="#5c2b28"/><text x="312" y="46" fill="#fca5a5">20</text>
+          <rect x="344" y="8" width="64" height="64" fill="#5c2b28"/><text x="376" y="46" fill="#fca5a5">25</text>
+          <!-- L=4 -->
+          <rect x="88" y="72" width="64" height="64" fill="#284b41"/><text x="120" y="110" fill="#a7f3d0">4</text>
+          <rect x="152" y="72" width="64" height="64" fill="#31584c"/><text x="184" y="110" fill="#a7f3d0">8</text>
+          <rect x="216" y="72" width="64" height="64" fill="#4d4426"/><text x="248" y="110" fill="#fde68a">12</text>
+          <rect x="280" y="72" width="64" height="64" fill="#553b22"/><text x="312" y="110" fill="#fdba74">16</text>
+          <rect x="344" y="72" width="64" height="64" fill="#5c2b28"/><text x="376" y="110" fill="#fca5a5">20</text>
+          <!-- L=3 -->
+          <rect x="88" y="136" width="64" height="64" fill="#284b41"/><text x="120" y="174" fill="#a7f3d0">3</text>
+          <rect x="152" y="136" width="64" height="64" fill="#31584c"/><text x="184" y="174" fill="#a7f3d0">6</text>
+          <rect x="216" y="136" width="64" height="64" fill="#31584c"/><text x="248" y="174" fill="#a7f3d0">9</text>
+          <rect x="280" y="136" width="64" height="64" fill="#4d4426"/><text x="312" y="174" fill="#fde68a">12</text>
+          <rect x="344" y="136" width="64" height="64" fill="#553b22"/><text x="376" y="174" fill="#fdba74">15</text>
+          <!-- L=2 -->
+          <rect x="88" y="200" width="64" height="64" fill="#284b41"/><text x="120" y="238" fill="#a7f3d0">2</text>
+          <rect x="152" y="200" width="64" height="64" fill="#284b41"/><text x="184" y="238" fill="#a7f3d0">4</text>
+          <rect x="216" y="200" width="64" height="64" fill="#31584c"/><text x="248" y="238" fill="#a7f3d0">6</text>
+          <rect x="280" y="200" width="64" height="64" fill="#31584c"/><text x="312" y="238" fill="#a7f3d0">8</text>
+          <rect x="344" y="200" width="64" height="64" fill="#4d4426"/><text x="376" y="238" fill="#fde68a">10</text>
+          <!-- L=1 -->
+          <rect x="88" y="264" width="64" height="64" fill="#284b41"/><text x="120" y="302" fill="#a7f3d0">1</text>
+          <rect x="152" y="264" width="64" height="64" fill="#284b41"/><text x="184" y="302" fill="#a7f3d0">2</text>
+          <rect x="216" y="264" width="64" height="64" fill="#284b41"/><text x="248" y="302" fill="#a7f3d0">3</text>
+          <rect x="280" y="264" width="64" height="64" fill="#284b41"/><text x="312" y="302" fill="#a7f3d0">4</text>
+          <rect x="344" y="264" width="64" height="64" fill="#31584c"/><text x="376" y="302" fill="#a7f3d0">5</text>
+        </g>
+        <!-- axes -->
+        <g font-size="12" fill="#a2b1c2" text-anchor="middle">
+          <text x="120" y="352">1</text><text x="184" y="352">2</text><text x="248" y="352">3</text><text x="312" y="352">4</text><text x="376" y="352">5</text>
+          <text x="248" y="380" font-weight="700" fill="#e9eef5">Impact →</text>
+        </g>
+        <g font-size="12" fill="#a2b1c2" text-anchor="end">
+          <text x="76" y="44">5</text><text x="76" y="108">4</text><text x="76" y="172">3</text><text x="76" y="236">2</text><text x="76" y="300">1</text>
+        </g>
+        <text x="20" y="172" font-size="12" font-weight="700" fill="#e9eef5" transform="rotate(-90 20 172)" text-anchor="middle">Likelihood →</text>
+      </svg>
+      <figcaption>A typical 5×5 matrix. The bands (and what each band triggers) are set by the organisation, not the maths.</figcaption>
+    </div>
+    <div class="note-box">
+      <p><strong>Know its limits:</strong> matrices are a communication tool, not a measurement. Scores are subjective, the bands hide big differences (a 12 and a 15 can feel identical), and multiplying ordinal numbers is mathematically dubious. Mentioning this, briefly, shows maturity; organisations that need precision use quantitative methods (e.g. FAIR, monetary loss estimates).</p>
+    </div>
+
+    <h2>Inherent vs residual vs target risk</h2>
+    <ul>
+      <li><strong>Inherent risk</strong> — the risk level with no controls in place (or ignoring them). "How bad is this naturally?"</li>
+      <li><strong>Residual risk</strong> — the risk remaining after current controls are applied. This is the number that gets compared to appetite.</li>
+      <li><strong>Target risk</strong> — the level you intend to reach once planned treatments are complete.</li>
+    </ul>
+    <p>The gap between inherent and residual is a rough measure of how much your controls are doing; the gap between residual and target is your treatment plan.</p>
+
+    <h2>Appetite, tolerance, capacity</h2>
+    <table>
+      <thead><tr><th>Term</th><th>Meaning</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Risk appetite</strong></td><td>The amount and type of risk the organisation is <em>willing</em> to take in pursuit of objectives. Set by the board; strategic.</td><td>"We accept moderate risk in new product experiments, but near-zero risk to customer data."</td></tr>
+        <tr><td><strong>Risk tolerance</strong></td><td>The acceptable <em>variation</em> around appetite for a specific risk or metric; operational.</td><td>"Patch compliance target 98%; tolerate no lower than 95% for one month."</td></tr>
+        <tr><td><strong>Risk capacity</strong></td><td>The maximum risk the organisation can <em>absorb</em> and survive; a hard constraint.</td><td>"A regulatory fine above £X would threaten solvency."</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Anatomy of a risk register entry</h2>
+    <p>If an interviewer asks "what's in a risk register?", walk the columns:</p>
+    <ul>
+      <li><strong>ID &amp; title</strong> — short, specific, cause-and-effect phrasing: "Loss of customer PII due to unpatched public-facing server", not "cyber risk".</li>
+      <li><strong>Description</strong> — the threat, the vulnerability, the asset, and the consequence.</li>
+      <li><strong>Category</strong> — e.g. information security, operational, third-party, regulatory.</li>
+      <li><strong>Inherent score</strong> — likelihood × impact before controls.</li>
+      <li><strong>Current controls</strong> — what's already in place.</li>
+      <li><strong>Residual score</strong> — likelihood × impact with those controls.</li>
+      <li><strong>Treatment decision</strong> — one of the 4 Ts, with rationale.</li>
+      <li><strong>Actions</strong> — specific, owned, dated.</li>
+      <li><strong>Risk owner</strong> — a named person accountable (not a team).</li>
+      <li><strong>Review date</strong> — when it gets re-scored.</li>
+    </ul>
+    <div class="takeaway">
+      <div class="takeaway-label">Interview gold</div>
+      <div class="takeaway-text">Every unresolved compliance gap should end up here. "Track it, escalate it, and if it can't be fixed, put it on the risk register with an owner and compensating controls" is the closing move for almost any scenario question.</div>
+    </div>
+
+    <h2>The Three Lines Model</h2>
+    <p>The classic governance answer to "who owns risk?" — updated by the IIA in 2020 from "Three Lines of Defence" to the "Three Lines Model", but interviewers use both names.</p>
+    <div class="two-col">
+      <div class="note-box">
+        <h3>1st line — Management</h3>
+        <p>Operational teams and their managers <strong>own and manage risk</strong> day to day. They run the controls: the IT team patching servers is first line.</p>
+      </div>
+      <div class="note-box">
+        <h3>2nd line — Risk &amp; compliance</h3>
+        <p>Specialist functions that <strong>set frameworks, advise, and monitor</strong>: risk management, compliance, information security governance. Most GRC analyst roles sit here.</p>
+      </div>
+      <div class="note-box warn">
+        <h3>3rd line — Internal audit</h3>
+        <p><strong>Independent assurance</strong> to the board and audit committee that lines 1 and 2 actually work. Independence is the defining feature: audit reports to the audit committee, not to management.</p>
+      </div>
+    </div>
+    <p>External audit and regulators sit outside the model entirely, as external assurance providers.</p>
+
+    <h2>KRIs and reporting</h2>
+    <ul>
+      <li><strong>KRI (Key Risk Indicator)</strong> — a forward-looking metric that warns a risk is rising: % of systems unpatched beyond 14 days, phishing click rate, number of overdue vendor reviews.</li>
+      <li><strong>KPI vs KRI</strong> — a KPI measures performance toward an objective; a KRI measures exposure to a risk. Patch-compliance percentage can honestly be both.</li>
+      <li><strong>Reporting rhythm</strong> — risks above appetite go to a governance forum (risk committee, ISMS management review) on a fixed cadence, with movement since last review: new, escalated, de-escalated, closed.</li>
+    </ul>
+
+    <h2>Flashcards</h2>
+    <p>Lifecycle, 4 Ts, appetite vs tolerance, Three Lines and register anatomy:</p>
+    <div class="flashcard-deck" data-deck="risk-management"></div>
+
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="data.js"></script>
+  <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>

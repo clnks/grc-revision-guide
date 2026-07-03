@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0c1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GRC Guide">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>Cyber Essentials — GRC Revision Guide</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">UK scheme</span>
+      <h1>Cyber Essentials <em>(FUSAM)</em></h1>
+      <p class="lead">The UK government-backed baseline security scheme, run by the NCSC and delivered through IASME. Small enough to know completely, and referenced in a huge share of UK GRC job ads and supplier questionnaires.</p>
+    </section>
+
+    <h2>Why it matters in GRC roles</h2>
+    <p>Cyber Essentials is the minimum bar for many UK contracts: it is <strong>mandatory for most central government contracts involving personal data or certain IT services</strong>, and increasingly requested in supplier due diligence. In a GRC role you will meet it from both sides: keeping your own organisation certified, and checking that vendors hold it.</p>
+    <div class="note-box">
+      <p><strong>The one-line answer:</strong> "Cyber Essentials is the NCSC-backed certification scheme covering five technical control themes that stop the most common, commodity cyber attacks. I remember them as FUSAM."</p>
+    </div>
+
+    <h2>The five controls — FUSAM</h2>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-num">F</div><div class="flow-text"><strong>Firewalls</strong> — every device protected by a correctly configured boundary or software firewall. Default deny inbound; admin interfaces not exposed to the internet; default passwords changed.</div></div>
+      <div class="flow-step"><div class="flow-num">U</div><div class="flow-text"><strong>User access control</strong> — accounts created only when needed, least privilege, admin accounts separated from day-to-day accounts, access removed promptly on leaving, MFA where available (required for cloud services).</div></div>
+      <div class="flow-step"><div class="flow-num">S</div><div class="flow-text"><strong>Secure configuration</strong> — remove or disable unnecessary software, accounts and services; change default passwords; disable auto-run; lock devices (PIN/password/biometric).</div></div>
+      <div class="flow-step"><div class="flow-num">A</div><div class="flow-text"><strong>Anti-malware (malware protection)</strong> — anti-malware software kept up to date, or application allow-listing, or application sandboxing on every in-scope device.</div></div>
+      <div class="flow-step"><div class="flow-num">M</div><div class="flow-text"><strong>Managed updates (security update management / patching)</strong> — software licensed and supported, updates applied promptly, and <strong>critical or high-risk patches applied within 14 days</strong> of release. Unsupported software removed or moved out of scope.</div></div>
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">The number to remember</div>
+      <div class="takeaway-text">14 days for critical and high-risk security updates. If a system genuinely can't be patched in time, that becomes a documented risk with compensating controls, which is exactly the governance loop from the patching interview question.</div>
+    </div>
+
+    <h2>Cyber Essentials vs Cyber Essentials Plus</h2>
+    <table>
+      <thead><tr><th></th><th>Cyber Essentials</th><th>Cyber Essentials Plus</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Assessment</strong></td><td>Self-assessment questionnaire, signed off by a board member, verified by a licensed certification body.</td><td>Everything in CE, plus an independent <strong>hands-on technical audit</strong> by an assessor.</td></tr>
+        <tr><td><strong>Testing</strong></td><td>Declared answers only; no technical testing.</td><td>Vulnerability scans of devices, tests of email/browser malware defences, checks that patching and configuration claims are true in practice.</td></tr>
+        <tr><td><strong>Assurance level</strong></td><td>Baseline; trust in the self-declaration.</td><td>Higher; independently verified. Often demanded for sensitive contracts and by insurers.</td></tr>
+        <tr><td><strong>Validity</strong></td><td>12 months.</td><td>12 months. CE Plus must be based on a CE certificate less than 3 months old.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Scope and rules worth knowing</h2>
+    <ul>
+      <li><strong>Whole-organisation scope is the default</strong> — sub-set scoping is possible but must be a clearly separated network segment, and whole-org scope is required for the government-contract use case.</li>
+      <li><strong>Cloud services are in scope</strong> — the applicant is responsible for controls in SaaS/IaaS/PaaS they use; MFA is required for users and admins of cloud services.</li>
+      <li><strong>Home workers are in scope</strong> — their devices need the same five controls; home routers are generally out of scope (the device firewall carries the load).</li>
+      <li><strong>BYOD is in scope</strong> if it accesses organisational data or services.</li>
+      <li><strong>Unsupported software</strong> (no more security updates) must be removed from scope or the organisation cannot certify.</li>
+      <li>Certification is annual, and the question set is updated over time (the "Willow" question set is the current iteration) — so recertification is not a rubber stamp.</li>
+    </ul>
+
+    <h2>How it compares to ISO 27001</h2>
+    <div class="two-col">
+      <div class="note-box">
+        <h3>Cyber Essentials</h3>
+        <ul>
+          <li>Five fixed <strong>technical</strong> control themes</li>
+          <li>Baseline hygiene against commodity attacks</li>
+          <li>Cheap, fast (days to weeks), annual</li>
+          <li>Pass/fail against a fixed bar</li>
+          <li>UK-specific, government-backed</li>
+        </ul>
+      </div>
+      <div class="note-box warn">
+        <h3>ISO 27001</h3>
+        <ul>
+          <li>A full <strong>management system</strong> (ISMS): governance, risk, people, process and technology</li>
+          <li>Risk-based: controls chosen via the risk assessment and SoA</li>
+          <li>Months to implement, 3-year cycle with surveillance audits</li>
+          <li>Assessed on the effectiveness of your own system</li>
+          <li>International recognition</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note-box">
+      <p><strong>Interview line:</strong> "They complement each other — Cyber Essentials proves the basic technical hygiene is in place; ISO 27001 proves you have a system for managing information security risk continuously. Many UK organisations hold both: CE for contracts, 27001 for customers and regulators."</p>
+    </div>
+
+    <h2>Flashcards</h2>
+    <p>FUSAM, the 14-day rule, CE vs CE Plus and scoping:</p>
+    <div class="flashcard-deck" data-deck="cyber-essentials"></div>
+
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="data.js"></script>
+  <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>

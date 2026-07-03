@@ -6,10 +6,13 @@
 const NAV_LINKS = [
   { href: "index.html", label: "Home" },
   { href: "fundamentals.html", label: "Fundamentals" },
+  { href: "risk-management.html", label: "Risk" },
   { href: "iso27001.html", label: "ISO 27001" },
+  { href: "cyber-essentials.html", label: "Cyber Essentials" },
   { href: "nist-csf.html", label: "NIST CSF" },
   { href: "data-protection.html", label: "Data Protection" },
   { href: "vendor-management.html", label: "Vendor Risk" },
+  { href: "audit.html", label: "Audit" },
   { href: "interview.html", label: "Interview Bank" },
   { href: "glossary.html", label: "Glossary" },
   { href: "roadmap.html", label: "6-Month Plan" },

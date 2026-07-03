@@ -1,12 +1,15 @@
-const CACHE = 'grc-v1';
+const CACHE = 'grc-v2';
 const SHELL = [
   '/',
   '/index.html',
   '/fundamentals.html',
+  '/risk-management.html',
   '/iso27001.html',
+  '/cyber-essentials.html',
   '/nist-csf.html',
   '/data-protection.html',
   '/vendor-management.html',
+  '/audit.html',
   '/interview.html',
   '/glossary.html',
   '/roadmap.html',

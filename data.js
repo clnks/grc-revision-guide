@@ -127,4 +127,44 @@ window.FLASHCARD_DECKS = {
     { q: "How does the right to erasure create complications in AI systems?", a: "Individuals can request erasure, but personal data embedded in a trained model cannot easily be 'unlearned'. The preventive answer: anonymise or pseudonymise training data before use so there's nothing to erase from the model." },
   ],
 
+  "cyber-essentials": [
+    { q: "What is Cyber Essentials?", a: "The UK government-backed certification scheme (NCSC-owned, delivered via IASME) covering five technical control themes that defend against the most common, commodity cyber attacks." },
+    { q: "Name the five Cyber Essentials controls (FUSAM).", a: "Firewalls, User access control, Secure configuration, Anti-malware (malware protection), Managed updates (security update management / patching)." },
+    { q: "What is the patching timeframe under Cyber Essentials?", a: "Critical and high-risk security updates must be applied within 14 days of release. Unsupported software must be removed or taken out of scope." },
+    { q: "Cyber Essentials vs Cyber Essentials Plus — the key difference?", a: "CE is a verified self-assessment questionnaire signed off by a board member. CE Plus adds an independent hands-on technical audit: vulnerability scans and tests that the declared controls actually work. Both valid 12 months; CE Plus must build on a CE certificate under 3 months old." },
+    { q: "When is Cyber Essentials mandatory?", a: "For most UK central government contracts that involve handling personal information or providing certain ICT products/services. It's also increasingly demanded in supplier due diligence and by cyber insurers." },
+    { q: "What does the 'U' in FUSAM require?", a: "User access control: accounts only where needed, least privilege, separate admin accounts from daily-use accounts, prompt removal on leaving, and MFA (required for cloud services)." },
+    { q: "What does 'Secure configuration' cover in Cyber Essentials?", a: "Remove/disable unnecessary software, services and accounts; change default passwords; disable auto-run; require device locking (PIN/password/biometric)." },
+    { q: "Are home workers and BYOD in scope for Cyber Essentials?", a: "Yes — home workers' devices need the same five controls (home routers generally out of scope; the device firewall covers it), and BYOD is in scope if it accesses organisational data or services." },
+    { q: "Are cloud services in scope for Cyber Essentials?", a: "Yes — the applicant is responsible for the controls in the SaaS/IaaS/PaaS they use, and MFA is required for all users and admins of cloud services." },
+    { q: "Cyber Essentials vs ISO 27001 in one line?", a: "CE proves baseline technical hygiene against a fixed bar (pass/fail, annual, UK-focused); ISO 27001 proves you run a risk-based management system (ISMS) for information security (certifiable internationally, 3-year cycle). They complement each other." },
+  ],
+
+  "risk-management": [
+    { q: "Name the five stages of the risk management lifecycle.", a: "Identify → Analyse (score likelihood × impact) → Evaluate (compare to appetite/criteria) → Treat (choose one of the 4 Ts, assign owner) → Monitor & review (track actions, KRIs, re-score, report)." },
+    { q: "What are the 4 Ts of risk treatment (and their MATA equivalents)?", a: "Treat (Mitigate), Tolerate (Accept), Transfer (share, e.g. insurance/outsourcing), Terminate (Avoid — stop the activity). ISO 31000 says modify, retain, share, avoid." },
+    { q: "Inherent vs residual vs target risk?", a: "Inherent: risk with no controls. Residual: risk remaining after current controls — the number compared against appetite. Target: the level planned treatments should reach." },
+    { q: "Risk appetite vs risk tolerance vs risk capacity?", a: "Appetite: how much risk the organisation is WILLING to take (board-set, strategic). Tolerance: acceptable variation around appetite for a specific metric (operational). Capacity: the maximum it could ABSORB and survive (hard constraint)." },
+    { q: "What are the limits of a 5×5 risk matrix?", a: "Scores are subjective, bands hide meaningful differences, and multiplying ordinal scales is mathematically dubious. It's a communication/prioritisation tool, not a measurement — quantitative methods (e.g. FAIR) exist where precision matters." },
+    { q: "List the key columns of a risk register entry.", a: "ID & title, description (threat/vulnerability/asset/consequence), category, inherent score, current controls, residual score, treatment decision (4 Ts), actions with dates, named risk owner, review date." },
+    { q: "Describe the Three Lines Model.", a: "1st line: management and operational teams own and manage risk (they run the controls). 2nd line: risk & compliance functions set frameworks, advise, monitor — most GRC roles sit here. 3rd line: internal audit gives independent assurance to the board. External audit/regulators sit outside the model." },
+    { q: "Why does independence define the third line?", a: "Internal audit must be able to report honestly on management — so it reports to the audit committee/board, not to the managers it audits, and auditors never audit their own work." },
+    { q: "What is a KRI, and how does it differ from a KPI?", a: "A Key Risk Indicator is a forward-looking metric warning that exposure is rising (e.g. % systems unpatched >14 days, phishing click rate). A KPI measures performance toward an objective. The same metric can serve as both." },
+    { q: "How should a risk be titled in a register?", a: "Cause-and-effect phrasing tying threat to consequence: 'Loss of customer PII due to unpatched public-facing server' — not vague labels like 'cyber risk'." },
+    { q: "Who should own a risk?", a: "A named individual with the authority to act on it — never a team, committee or department. Accountability can't be shared." },
+  ],
+
+  "audit-skills": [
+    { q: "What are the four stages of the audit lifecycle?", a: "Plan (scope, criteria, schedule, checklist) → Fieldwork (opening meeting, evidence gathering, testing) → Report (closing meeting, graded findings with evidence) → Follow-up (corrective actions verified closed with fresh evidence)." },
+    { q: "Which ISO 27001 clause requires internal audits?", a: "Clause 9.2 — the organisation must audit its own ISMS on a planned programme, with objective and impartial auditors, before and after certification." },
+    { q: "Rank audit evidence types by strength.", a: "Strongest to weakest: observation of the control operating; re-performance/testing by the auditor; system-generated records (logs, exports); documents (policies, minutes); testimony/inquiry — the weakest alone, always corroborate." },
+    { q: "Major vs minor nonconformity vs observation?", a: "Major: total or systemic breakdown of a requirement — blocks/suspends certification. Minor: isolated lapse in an otherwise working control — needs a corrective action plan. Observation/OFI: not a breach, an improvement opportunity." },
+    { q: "What is the standard shape of a nonconformity write-up?", a: "Criteria (what the requirement says) → Condition (what you found) → Evidence (how you know), often plus cause and consequence. Factual, specific, no opinions or blame." },
+    { q: "Correction vs corrective action?", a: "Correction fixes the instance (re-run the missed review); corrective action fixes the root cause (automate the reminder). ISO 27001 clause 10.2 requires both, with root cause analysis." },
+    { q: "What is root cause analysis, and what's the classic trap?", a: "Techniques like 5 Whys or fishbone diagrams to find why a failure happened. The trap: stopping at 'human error' — the real cause is the process that let the error through." },
+    { q: "Audit programme vs audit plan?", a: "The programme is the schedule of audits across the year/cycle; the plan is the detailed scope, criteria and logistics for one specific audit." },
+    { q: "How does sampling work in audits?", a: "Auditors test a sample (random or risk-based) rather than every record. A failure in the sample is a finding about the whole population's control, not just that one item." },
+    { q: "What does 'being audited well' look like for a GRC analyst?", a: "Evidence library mapped to the SoA and ready in advance; answer only the question asked; never fabricate or backdate (a forged record turns a minor into a major); track every finding to closure with owner, date and closure evidence." },
+  ],
+
 };

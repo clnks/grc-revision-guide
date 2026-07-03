@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0c1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GRC Guide">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>Audit Skills — GRC Revision Guide</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Practice area</span>
+      <h1>Audit Skills</h1>
+      <p class="lead">"Support internal and external audits" appears in nearly every GRC analyst job description. This page covers what audits actually involve: planning, evidence, findings, and the write-ups.</p>
+    </section>
+
+    <h2>Internal vs external audit</h2>
+    <table>
+      <thead><tr><th></th><th>Internal audit</th><th>External audit</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Who</strong></td><td>The organisation's own audit function (3rd line), or an outsourced firm acting as it.</td><td>An independent body: a certification body (ISO 27001), a regulator, or a customer exercising a right-to-audit clause.</td></tr>
+        <tr><td><strong>Purpose</strong></td><td>Assure the board that risk management and controls work; drive improvement.</td><td>Certify, license, or gain assurance for someone outside the organisation.</td></tr>
+        <tr><td><strong>In ISO 27001</strong></td><td>Required by clause 9.2 — you must audit your own ISMS on a planned programme before anyone certifies you.</td><td>Stage 1 + Stage 2 certification audits, then annual surveillance and 3-yearly recertification.</td></tr>
+        <tr><td><strong>GRC analyst's role</strong></td><td>Sometimes conducting them; often coordinating and fixing what they find.</td><td>Gathering evidence, scheduling interviews, walking auditors through the SoA, tracking findings to closure.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>The audit lifecycle</h2>
+    <div class="flow">
+      <div class="flow-step"><div class="flow-num">1</div><div class="flow-text"><strong>Plan</strong> — define scope and objectives, pick the criteria to audit against (a standard, a policy, a contract), review previous findings, build the schedule and checklist, notify auditees.</div></div>
+      <div class="flow-step"><div class="flow-num">2</div><div class="flow-text"><strong>Fieldwork</strong> — opening meeting, then gather evidence: interviews, document review, observation, sampling records, testing controls. Stay to the scope; note everything.</div></div>
+      <div class="flow-step"><div class="flow-num">3</div><div class="flow-text"><strong>Report</strong> — closing meeting (no surprises: findings are raised with auditees first), then the written report: findings graded, evidence cited, recommendations made.</div></div>
+      <div class="flow-step"><div class="flow-num">4</div><div class="flow-text"><strong>Follow up</strong> — corrective actions assigned, owned and dated; verify closure with fresh evidence, not promises. Feed themes back into the risk register and next year's audit plan.</div></div>
+    </div>
+
+    <h2>Evidence — the currency of audit</h2>
+    <p>An audit finding is only as strong as its evidence. The main types, roughly in order of strength:</p>
+    <ul>
+      <li><strong>Observation</strong> — the auditor watches the control operate (a visitor being badged in, a restore test running).</li>
+      <li><strong>Re-performance / testing</strong> — the auditor exercises the control themselves (tries to log in without MFA, samples 20 leavers and checks access was revoked).</li>
+      <li><strong>System-generated records</strong> — logs, configuration exports, patch reports; hard to fake, timestamped.</li>
+      <li><strong>Documents</strong> — policies, minutes, training records, signed acceptances.</li>
+      <li><strong>Testimony / inquiry</strong> — what people tell you; the weakest form alone, always corroborate.</li>
+    </ul>
+    <div class="note-box">
+      <p><strong>Sampling in one line:</strong> auditors rarely check everything; they select a sample (random or risk-based) sized to give reasonable confidence, and one broken item in a sample is a finding about the population, not about that item.</p>
+    </div>
+
+    <h2>Findings: major, minor, observation</h2>
+    <table>
+      <thead><tr><th>Grade</th><th>Meaning</th><th>Consequence (ISO context)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Major nonconformity</strong></td><td>Total breakdown of a requirement, or a systemic failure: the control is absent, ignored, or failing repeatedly.</td><td>Blocks certification until resolved and verified; on surveillance, can suspend the certificate.</td></tr>
+        <tr><td><strong>Minor nonconformity</strong></td><td>An isolated lapse in an otherwise working control: one missed review, one unsigned record.</td><td>Corrective action plan required; checked at the next audit.</td></tr>
+        <tr><td><strong>Observation / OFI</strong></td><td>Not a breach, but a weakness or an opportunity for improvement.</td><td>No obligation, but ignoring them looks bad next year.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Writing a nonconformity</h3>
+    <p>The standard shape is <strong>criteria → condition → evidence</strong> (many auditors add cause and consequence):</p>
+    <div class="answer">
+      <div class="answer-label">Example write-up</div>
+      <div class="answer-text">
+        <p><strong>Criteria:</strong> Access Control Policy v3.2 requires user access reviews quarterly for all in-scope systems.</p>
+        <p><strong>Condition:</strong> Access reviews for the finance system were not performed in Q2 or Q3 2026.</p>
+        <p><strong>Evidence:</strong> Review log export dated 3 Oct 2026 shows last completed review 28 Mar 2026; confirmed in interview with the application owner.</p>
+        <p><strong>Classification:</strong> Minor nonconformity against A.5.18 (access rights) — isolated to one system; reviews operating elsewhere.</p>
+      </div>
+    </div>
+    <div class="takeaway">
+      <div class="takeaway-label">The discipline</div>
+      <div class="takeaway-text">State what the requirement says, what you found, and how you know. No opinions, no blame, no "should probably". A finding an auditee can't argue with is one they'll actually fix.</div>
+    </div>
+
+    <h2>Audit-adjacent vocabulary</h2>
+    <ul>
+      <li><strong>Audit criteria</strong> — the reference you audit against (standard clause, policy, law, contract).</li>
+      <li><strong>Audit programme vs audit plan</strong> — the programme is the year's schedule of audits; the plan is the detail of one audit.</li>
+      <li><strong>Corrective action vs correction</strong> — correction fixes the instance ("re-run the missed review"); corrective action fixes the cause ("automate the review reminder"). Clause 10.2 wants both, plus a root-cause analysis.</li>
+      <li><strong>Root cause analysis</strong> — 5 Whys or fishbone; the answer is almost never "human error", it's the process that let the error through.</li>
+      <li><strong>Audit trail</strong> — records that let you reconstruct who did what, when; the integrity property in action.</li>
+      <li><strong>Independence &amp; objectivity</strong> — auditors must not audit their own work; clause 9.2 requires auditors be objective and impartial.</li>
+    </ul>
+
+    <h2>Being audited well</h2>
+    <p>Half of a GRC analyst's audit life is on the receiving end. What good looks like:</p>
+    <ul>
+      <li><strong>Evidence ready before they ask</strong> — keep an evidence library mapped to the SoA: policies, logs, training records, review minutes, all current.</li>
+      <li><strong>Answer the question asked</strong> — auditors notice padding. "I don't know, but I'll find out by tomorrow" beats improvising.</li>
+      <li><strong>Never fabricate or backdate</strong> — a missed review found honestly is a minor; a forged one found out is a major and a trust collapse.</li>
+      <li><strong>Track every finding to closure</strong> — a spreadsheet with owner, action, due date, evidence of closure. Overdue audit actions are themselves a classic audit finding.</li>
+    </ul>
+
+    <h2>Flashcards</h2>
+    <p>Lifecycle, evidence types, finding grades and the write-up shape:</p>
+    <div class="flashcard-deck" data-deck="audit-skills"></div>
+
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="data.js"></script>
+  <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>
