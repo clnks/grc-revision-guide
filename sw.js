@@ -1,24 +1,24 @@
-const CACHE = 'grc-v2';
+const CACHE = 'grc-v3';
 const SHELL = [
-  '/',
-  '/index.html',
-  '/fundamentals.html',
-  '/risk-management.html',
-  '/iso27001.html',
-  '/cyber-essentials.html',
-  '/nist-csf.html',
-  '/data-protection.html',
-  '/vendor-management.html',
-  '/audit.html',
-  '/interview.html',
-  '/glossary.html',
-  '/roadmap.html',
-  '/styles.css',
-  '/shared.js',
-  '/data.js',
-  '/icon.svg',
-  '/manifest.json'
-];
+  './',
+  'index.html',
+  'fundamentals.html',
+  'risk-management.html',
+  'iso27001.html',
+  'cyber-essentials.html',
+  'nist-csf.html',
+  'data-protection.html',
+  'vendor-management.html',
+  'audit.html',
+  'interview.html',
+  'glossary.html',
+  'roadmap.html',
+  'styles.css',
+  'shared.js',
+  'data.js',
+  'icon.svg',
+  'manifest.json'
+].map(p => new URL(p, self.registration.scope).href);
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)));
