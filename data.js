@@ -142,6 +142,18 @@ window.FLASHCARD_DECKS = {
     { q: "Cyber Essentials vs ISO 27001 in one line?", a: "CE proves baseline technical hygiene against a fixed bar (pass/fail, annual, UK-focused); ISO 27001 proves you run a risk-based management system (ISMS) for information security (certifiable internationally, 3-year cycle). They complement each other." },
   ],
 
+  "pci-dss": [
+    { q: "What is PCI DSS and who sets it?", a: "The Payment Card Industry Data Security Standard — set by the PCI Security Standards Council (founded by Visa, Mastercard, Amex, Discover, JCB). Applies to any organisation that stores, processes or transmits cardholder data. Enforced contractually by card brands/acquirers, not by law." },
+    { q: "Name the 6 PCI DSS control objectives.", a: "Build and maintain a secure network; protect cardholder data; maintain a vulnerability management programme; implement strong access control measures; regularly monitor and test networks; maintain an information security policy." },
+    { q: "How many requirements does PCI DSS have, and how are they grouped?", a: "12 requirements grouped into the 6 control objectives (roughly two requirements per objective)." },
+    { q: "What defines a Level 1 merchant, and what validation do they need?", a: "Typically 6 million+ transactions per year for a given card brand (or any merchant a brand designates Level 1). Requires an annual Report on Compliance (RoC) from a Qualified Security Assessor (QSA), rather than a self-assessment." },
+    { q: "What is an SAQ?", a: "Self-Assessment Questionnaire — used by lower-volume merchants (Levels 2–4) to validate PCI DSS compliance themselves. The SAQ type (A through D) depends on how the entity handles cardholder data, e.g. SAQ A for fully outsourced e-commerce." },
+    { q: "What is the Cardholder Data Environment (CDE)?", a: "The people, processes and technology that store, process or transmit cardholder data, plus any connected systems that could impact its security. This is what's 'in scope' for PCI DSS." },
+    { q: "Name two ways to reduce PCI DSS scope.", a: "Network segmentation (isolate the CDE from the rest of the network) and tokenisation (replace the PAN with a non-sensitive token). Outsourcing to a validated payment processor (e.g. hosted payment pages) also removes card data from your own systems entirely." },
+    { q: "What must never be stored after authorisation under PCI DSS?", a: "Full track/magnetic-stripe data, the CVV/CVV2 security code, and the PIN/PIN block — regardless of encryption." },
+    { q: "PCI DSS vs ISO 27001 in one line?", a: "PCI DSS is a prescriptive, payments-industry-specific standard scoped to the cardholder data environment; ISO 27001 is a risk-based management system covering the whole organisation. A payments company would typically need both — PCI DSS is not replaced by holding ISO 27001." },
+  ],
+
   "risk-management": [
     { q: "Name the five stages of the risk management lifecycle.", a: "Identify → Analyse (score likelihood × impact) → Evaluate (compare to appetite/criteria) → Treat (choose one of the 4 Ts, assign owner) → Monitor & review (track actions, KRIs, re-score, report)." },
     { q: "What are the 4 Ts of risk treatment (and their MATA equivalents)?", a: "Treat (Mitigate), Tolerate (Accept), Transfer (share, e.g. insurance/outsourcing), Terminate (Avoid — stop the activity). ISO 31000 says modify, retain, share, avoid." },

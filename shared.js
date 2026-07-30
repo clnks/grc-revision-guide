@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: "risk-management.html", label: "Risk" },
   { href: "iso27001.html", label: "ISO 27001" },
   { href: "cyber-essentials.html", label: "Cyber Essentials" },
+  { href: "pci-dss.html", label: "PCI DSS" },
   { href: "nist-csf.html", label: "NIST CSF" },
   { href: "data-protection.html", label: "Data Protection" },
   { href: "vendor-management.html", label: "Vendor Risk" },

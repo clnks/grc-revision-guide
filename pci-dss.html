@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0c1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GRC Guide">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>PCI DSS — GRC Revision Guide</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600;1,700&family=Red+Hat+Mono:wght@400;500&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Industry standard</span>
+      <h1>PCI DSS</h1>
+      <p class="lead">The Payment Card Industry Data Security Standard — a contractual requirement, not a law, for any organisation that stores, processes or transmits cardholder data. Set by the PCI Security Standards Council (founded by Visa, Mastercard, Amex, Discover and JCB).</p>
+    </section>
+
+    <h2>Why it matters in GRC roles</h2>
+    <p>PCI DSS shows up constantly in vendor due diligence and third-party risk work — any supplier touching card payments should be able to evidence compliance. It's enforced by the card brands and acquiring banks through contracts, not by a government regulator, which is a distinction worth having ready in an interview.</p>
+    <div class="note-box">
+      <p><strong>The one-line answer:</strong> "PCI DSS is the card industry's own security standard for anyone who stores, processes or transmits cardholder data — 12 requirements grouped into 6 control objectives, enforced contractually by the card brands rather than by law."</p>
+    </div>
+
+    <h2>The 12 requirements — 6 control objectives</h2>
+    <table>
+      <thead><tr><th>Objective</th><th>Requirements</th><th>Covers</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Build &amp; maintain a secure network</strong></td><td>1–2</td><td>Firewalls/network security controls; no vendor-default passwords or settings.</td></tr>
+        <tr><td><strong>Protect cardholder data</strong></td><td>3–4</td><td>Protect stored data (encryption, masking, minimise retention); encrypt transmission over open/public networks.</td></tr>
+        <tr><td><strong>Maintain a vulnerability management programme</strong></td><td>5–6</td><td>Anti-malware; secure systems and software (patching, secure development).</td></tr>
+        <tr><td><strong>Implement strong access control</strong></td><td>7–9</td><td>Restrict access by business need-to-know; identify users and authenticate access (MFA); restrict physical access to cardholder data.</td></tr>
+        <tr><td><strong>Regularly monitor &amp; test networks</strong></td><td>10–11</td><td>Log and monitor all access to system components and cardholder data; test security of systems and networks regularly (vulnerability scans, penetration testing).</td></tr>
+        <tr><td><strong>Maintain an information security policy</strong></td><td>12</td><td>An organisation-wide information security policy, risk assessment process, incident response plan, and security awareness for personnel.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="takeaway">
+      <div class="takeaway-label">The shape to remember</div>
+      <div class="takeaway-text">6 objectives, 12 requirements. If you can name the 6 objectives in order, the 12 requirements fall out in pairs — that's the fast way to recall the whole standard under pressure.</div>
+    </div>
+
+    <h2>Merchant &amp; service provider levels</h2>
+    <p>Compliance validation requirements scale with transaction volume and role:</p>
+    <ul>
+      <li><strong>Merchant Levels 1–4</strong> — based on annual card transaction volume per brand. Level 1 (typically 6 million+ transactions/year, or any merchant a card brand designates) requires an annual <strong>Report on Compliance (RoC)</strong> from a Qualified Security Assessor (QSA); Levels 2–4 usually complete a <strong>Self-Assessment Questionnaire (SAQ)</strong>, though acquirers can still require a QSA assessment.</li>
+      <li><strong>Service providers</strong> (organisations that store/process/transmit cardholder data on behalf of others, or could affect the security of it) have their own Level 1/2 split and are frequently the subject of vendor due diligence questionnaires in TPRM work.</li>
+      <li><strong>SAQ types</strong> vary by how the entity handles card data — e.g. SAQ A for fully outsourced e-commerce (no cardholder data touches the merchant's systems), up to SAQ D for the broadest scope.</li>
+    </ul>
+
+    <h2>Scope: reducing what's "in scope"</h2>
+    <div class="two-col">
+      <div class="note-box">
+        <h3>What's in scope</h3>
+        <ul>
+          <li>Any system that stores, processes or transmits cardholder data (the CDE — Cardholder Data Environment)</li>
+          <li>Any system connected to or that could impact the CDE's security</li>
+          <li>Full PAN (Primary Account Number), and — if stored — cardholder name, expiry date, service code</li>
+        </ul>
+      </div>
+      <div class="note-box warn">
+        <h3>Reducing scope</h3>
+        <ul>
+          <li><strong>Network segmentation</strong> — isolate the CDE so far fewer systems are in scope</li>
+          <li><strong>Tokenisation</strong> — replace the PAN with a non-sensitive token for storage/use</li>
+          <li><strong>Outsourcing to a validated payment processor</strong> — e.g. hosted payment pages, so card data never touches your own systems</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note-box danger">
+      <p><strong>Never store, ever:</strong> full track/magnetic-stripe data, the CVV/CVV2 security code, or the PIN/PIN block — after authorisation, even if the rest of the transaction record is retained.</p>
+    </div>
+
+    <h2>How it compares to ISO 27001</h2>
+    <div class="two-col">
+      <div class="note-box">
+        <h3>PCI DSS</h3>
+        <ul>
+          <li>Fixed, prescriptive set of 12 requirements</li>
+          <li>Scope = cardholder data environment only</li>
+          <li>Contractual — enforced by card brands/acquirers, not government</li>
+          <li>Annual validation (RoC or SAQ), quarterly vulnerability scans</li>
+          <li>Global, payments-industry specific</li>
+        </ul>
+      </div>
+      <div class="note-box warn">
+        <h3>ISO 27001</h3>
+        <ul>
+          <li>Risk-based management system, not a fixed checklist</li>
+          <li>Scope = whatever the organisation defines for its ISMS</li>
+          <li>Certifiable, recognised across any industry</li>
+          <li>3-year certification cycle with annual surveillance audits</li>
+          <li>International, sector-agnostic</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note-box">
+      <p><strong>Interview line:</strong> "They're not competitors — PCI DSS is a prescriptive, payments-specific standard, while ISO 27001 is a risk-based management system covering the whole organisation. A company handling card payments would typically need PCI DSS regardless of whether it also holds ISO 27001; the ISMS can absolutely include the CDE as one of the risks it manages."</p>
+    </div>
+
+    <h2>Flashcards</h2>
+    <p>The 6 objectives, 12 requirements, merchant levels and scope reduction:</p>
+    <div class="flashcard-deck" data-deck="pci-dss"></div>
+
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="data.js"></script>
+  <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>
