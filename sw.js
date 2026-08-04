@@ -1,15 +1,7 @@
-const CACHE = 'grc-v5';
+const CACHE = 'grc-v4';
 const SHELL = [
   './',
   'index.html',
-  'paths.html',
-  'path-dp.html',
-  'path-ai.html',
-  'path-fintech.html',
-  'path-cyber.html',
-  'path-conduct.html',
-  'path-aml.html',
-  'path-grc.html',
   'fundamentals.html',
   'risk-management.html',
   'iso27001.html',
@@ -25,7 +17,6 @@ const SHELL = [
   'styles.css',
   'shared.js',
   'data.js',
-  'learning-paths.js',
   'icon.svg',
   'manifest.json'
 ].map(p => new URL(p, self.registration.scope).href);
