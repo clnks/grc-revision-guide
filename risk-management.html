@@ -164,8 +164,75 @@
       <li><strong>Reporting rhythm</strong> — risks above appetite go to a governance forum (risk committee, ISMS management review) on a fixed cadence, with movement since last review: new, escalated, de-escalated, closed.</li>
     </ul>
 
+    <h2>MITRE ATT&amp;CK &amp; threat modelling</h2>
+    <p>Both are technical, security-engineering disciplines — but GRC intersects with them constantly, and being able to speak to both intelligently is a real differentiator in interviews.</p>
+    <div class="note-box">
+      <p><strong>Where GRC actually sits:</strong> you're far more likely to <em>consume</em> their outputs than build them — reading a pentest report that references ATT&amp;CK technique IDs, sense-checking a threat model against your risk register, or using ATT&amp;CK to make a vague "cyberattack" risk entry concrete. Building ATT&amp;CK matrices or STRIDE diagrams is usually a security architecture/engineering function (first line, or a specialist second-line team).</p>
+    </div>
+
+    <h3>MITRE ATT&amp;CK</h3>
+    <p>A free, globally-accessible knowledge base of real-world adversary <strong>tactics</strong> (the "why" — the attacker's goal at each stage) and <strong>techniques</strong> (the "how" — specific methods used to achieve it), built from observed attacks. Structured as a matrix: tactics across the top, techniques and sub-techniques underneath each one.</p>
+    <table>
+      <thead><tr><th>Tactic</th><th>Attacker's goal</th></tr></thead>
+      <tbody>
+        <tr><td>Reconnaissance</td><td>Gather information to plan the attack.</td></tr>
+        <tr><td>Resource Development</td><td>Build capabilities — infrastructure, accounts, malware.</td></tr>
+        <tr><td>Initial Access</td><td>Get a foothold in the environment.</td></tr>
+        <tr><td>Execution</td><td>Run malicious code.</td></tr>
+        <tr><td>Persistence</td><td>Maintain access across restarts/credential changes.</td></tr>
+        <tr><td>Privilege Escalation</td><td>Gain higher-level permissions.</td></tr>
+        <tr><td>Defense Evasion</td><td>Avoid detection.</td></tr>
+        <tr><td>Credential Access</td><td>Steal account names and passwords.</td></tr>
+        <tr><td>Discovery</td><td>Learn about the environment.</td></tr>
+        <tr><td>Lateral Movement</td><td>Move through the environment.</td></tr>
+        <tr><td>Collection</td><td>Gather data of interest.</td></tr>
+        <tr><td>Command and Control</td><td>Communicate with compromised systems.</td></tr>
+        <tr><td>Exfiltration</td><td>Steal data.</td></tr>
+        <tr><td>Impact</td><td>Manipulate, interrupt or destroy systems/data.</td></tr>
+      </tbody>
+    </table>
+    <p>Individual techniques carry IDs, e.g. <strong>T1566 Phishing</strong>, with sub-techniques underneath (<strong>T1566.001 Spearphishing Attachment</strong>).</p>
+    <ul>
+      <li><strong>Grounding risk entries</strong> — instead of "risk of cyberattack", a risk register entry can name the plausible techniques (e.g. T1566 Phishing → T1078 Valid Accounts) so likelihood and controls are assessed against something real.</li>
+      <li><strong>Control-to-technique mapping</strong> — tools like ATT&amp;CK Navigator overlay which techniques your existing controls actually mitigate, exposing coverage gaps.</li>
+      <li><strong>Scoping and reading assurance work</strong> — pentest and purple-team engagements are commonly scoped and reported against ATT&amp;CK technique IDs; GRC needs to read and act on those reports, not just file them.</li>
+      <li><strong>Vendor due diligence</strong> — asking a supplier's SOC which ATT&amp;CK techniques they detect for is a sharper TPRM question than "do you have a SOC?".</li>
+    </ul>
+
+    <h3>Threat modelling</h3>
+    <p>A structured process to identify how a specific system could be attacked <em>before or during design</em>, so security is built in rather than bolted on afterwards. A DPIA or an ISO 27001 risk assessment is a lighter, business-focused cousin of the same instinct, applied at a whole-process rather than system-architecture level.</p>
+    <table>
+      <thead><tr><th>STRIDE</th><th>Threat type</th></tr></thead>
+      <tbody>
+        <tr><td><strong>S</strong>poofing</td><td>Pretending to be something/someone you're not.</td></tr>
+        <tr><td><strong>T</strong>ampering</td><td>Modifying data or code without authorisation.</td></tr>
+        <tr><td><strong>R</strong>epudiation</td><td>Denying an action, with no way to prove otherwise.</td></tr>
+        <tr><td><strong>I</strong>nformation disclosure</td><td>Exposing information to someone not authorised to see it.</td></tr>
+        <tr><td><strong>D</strong>enial of service</td><td>Degrading or denying service to legitimate users.</td></tr>
+        <tr><td><strong>E</strong>levation of privilege</td><td>Gaining capabilities without authorisation.</td></tr>
+      </tbody>
+    </table>
+    <div class="two-col">
+      <div class="note-box">
+        <h3>STRIDE (Microsoft)</h3>
+        <p>Applied per component or data-flow diagram element. Fast, developer-friendly, good for "what could go wrong with this specific design".</p>
+      </div>
+      <div class="note-box warn">
+        <h3>PASTA</h3>
+        <p>Process for Attack Simulation and Threat Analysis — a 7-stage, risk-centric methodology tied explicitly to business objectives and impact, not just technical threat types. Heavier, used for higher-stakes systems.</p>
+      </div>
+    </div>
+    <div class="note-box">
+      <p><strong>Also worth knowing:</strong> <strong>attack trees</strong> — a diagram breaking an attacker's goal down into the paths that could achieve it. <strong>DREAD</strong> (Damage, Reproducibility, Exploitability, Affected users, Discoverability) is a scoring model sometimes paired with STRIDE — but like the 5×5 risk matrix above, it's subjective and has fallen out of favour for anything high-stakes.</p>
+    </div>
+
+    <div class="takeaway">
+      <div class="takeaway-label">Interview line</div>
+      <div class="takeaway-text">"I'd expect to consume these rather than build them — reading ATT&amp;CK technique references in a pentest report or threat model, and using them to sharpen a risk register entry from a vague 'cyberattack' into something specific enough to actually assess and treat."</div>
+    </div>
+
     <h2>Flashcards</h2>
-    <p>Lifecycle, 4 Ts, appetite vs tolerance, Three Lines and register anatomy:</p>
+    <p>Lifecycle, 4 Ts, appetite vs tolerance, Three Lines, register anatomy, ATT&amp;CK and threat modelling:</p>
     <div class="flashcard-deck" data-deck="risk-management"></div>
 
   </main>

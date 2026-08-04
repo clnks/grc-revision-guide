@@ -166,6 +166,14 @@ window.FLASHCARD_DECKS = {
     { q: "What is a KRI, and how does it differ from a KPI?", a: "A Key Risk Indicator is a forward-looking metric warning that exposure is rising (e.g. % systems unpatched >14 days, phishing click rate). A KPI measures performance toward an objective. The same metric can serve as both." },
     { q: "How should a risk be titled in a register?", a: "Cause-and-effect phrasing tying threat to consequence: 'Loss of customer PII due to unpatched public-facing server' — not vague labels like 'cyber risk'." },
     { q: "Who should own a risk?", a: "A named individual with the authority to act on it — never a team, committee or department. Accountability can't be shared." },
+    { q: "What is MITRE ATT&CK?", a: "A free, globally-accessible knowledge base of real-world adversary tactics (the attacker's goal) and techniques (how they achieve it), structured as a matrix. Built from observed attacks, maintained by MITRE." },
+    { q: "In MITRE ATT&CK, what's the difference between a tactic and a technique?", a: "A tactic is the attacker's goal at a given stage (e.g. Initial Access, Persistence). A technique is the specific method used to achieve that goal (e.g. T1566 Phishing), often broken into sub-techniques." },
+    { q: "Where does GRC typically sit relative to MITRE ATT&CK?", a: "As a consumer, not a builder. Security engineering/architecture teams build ATT&CK-based detections and mappings; GRC reads pentest reports referencing technique IDs, uses ATT&CK to ground risk register entries in specifics, and asks vendors which techniques their SOC detects." },
+    { q: "What is threat modelling?", a: "A structured process to identify how a specific system could be attacked, done before or during design so security is built in rather than bolted on. A DPIA or ISO 27001 risk assessment is a lighter, business-focused cousin of the same idea." },
+    { q: "What does STRIDE stand for?", a: "Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege — a Microsoft threat-modelling framework applied per system component or data-flow element." },
+    { q: "What is PASTA, and how does it differ from STRIDE?", a: "Process for Attack Simulation and Threat Analysis — a 7-stage, risk-centric methodology tied to business objectives and impact. Heavier and more business-risk-focused than STRIDE, used for higher-stakes systems." },
+    { q: "What is an attack tree?", a: "A diagram that breaks an attacker's end goal down into the branching paths that could achieve it — used to visualise and prioritise defences against the most likely routes." },
+    { q: "What is DREAD, and what's the caveat on using it?", a: "A scoring model (Damage, Reproducibility, Exploitability, Affected users, Discoverability) sometimes paired with STRIDE. Like the 5×5 risk matrix, its scores are subjective — it's fallen out of favour for high-stakes decisions." },
   ],
 
   "audit-skills": [
